@@ -1,0 +1,17 @@
+# Local agent-team state (never part of the public project)
+.agent-teams/
+
+# Python build and cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local environments and secrets
+.venv/
+.env
+.env.*
+
+# macOS metadata
+.DS_Store
