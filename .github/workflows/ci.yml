@@ -34,13 +34,23 @@ jobs:
           python -m compileall -q src tests
           bash -n install.sh uninstall.sh
 
-      - name: Lint
-        run: |
-          python -m pip install --disable-pip-version-check shellcheck-py==0.12.0.1 ruff==0.17.8
-          shellcheck install.sh uninstall.sh
-          ruff check --select E9,F src tests
-
       - name: Run tests
         env:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
+
+  lint:
+    name: Lint (Ubuntu, Python 3.12)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ShellCheck and focused ruff checks
+        run: |
+          python -m pip install --disable-pip-version-check shellcheck-py==0.11.0.1 ruff==0.17.8
+          shellcheck install.sh uninstall.sh
+          ruff check --select E9,F src tests

@@ -139,7 +139,7 @@ The consent flag is required because API sessions are separate from MiniSkydive'
 
 ### MiniSkydive settings
 
-- Configure the vision model, endpoint, and API token in MiniSkydive itself via **Settings → API & Model** or its existing configuration. The bridge never reads or changes those settings.
+- Configure the vision model, endpoint, and API token in MiniSkydive itself via **Settings → API & Model** or its existing configuration. The bridge does not read the API token and never calls MiniSkydive's configuration endpoints; `/health` returns model and endpoint metadata, and `swms doctor` prints the model and dialect.
 - Keep the local brain on `127.0.0.1`. Do not expose it to a network; it has no login.
 - For real actions, MiniSkydive's backend Python process must be allowed to capture the screen and inject input. `swms doctor` prints the backend's own permission report and warnings.
 - Keep MiniSkydive open while using the bridge. Closing it stops the local API and ends the voice loop.
@@ -313,7 +313,7 @@ bash -n install.sh uninstall.sh
 
 Tests cover the bridge state machine, Superwhisper inbox/response handling, a loopback MiniSkydive HTTP and WebSocket fixture, multiline Unicode transcriptions, duplicate-submission prevention, session isolation, status and error handling, cancellation, stale responses, file safety, and install/uninstall behaviour. The MiniSkydive fixture returns scripted protocol events without a model or desktop; the Superwhisper fixture consumes the inbox and writes response files. Real applications are never started by the tests.
 
-The CI workflow runs the suite on Ubuntu with Python 3.9 and 3.12 and on macOS with Python 3.12, plus `compileall`, `bash -n`, ShellCheck for the installers, and a focused `ruff` error check. See the workflow badge at the top of this file for the latest result. Local development run: 98 tests passed in about 4 seconds on Python 3.12 (Linux).
+The CI workflow runs the suite on Ubuntu with Python 3.9 and 3.12 and on macOS with Python 3.12. A separate Ubuntu lint job runs ShellCheck for the installers and a focused `ruff` error check; `compileall` and `bash -n` run in every test job. See the workflow badge at the top of this file for the latest result. Local development runs: 98 tests passed on Python 3.9 and 3.12 (Linux).
 
 To test the installers without affecting a real installation, run them with a temporary `HOME`; the installer refuses to overwrite unrelated files.
 
