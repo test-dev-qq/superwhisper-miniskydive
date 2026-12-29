@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -118,7 +119,7 @@ class SettingsTests(unittest.TestCase):
                 "SWMS_INBOX_DIR": str(self.home / "inbox"),
                 "SWMS_TMP_DIR": str(self.home / "tmp"),
                 "SWMS_STATE_DIR": str(self.home / "state"),
-                "SWMS_OPEN_BIN": "/bin/true",
+                "SWMS_OPEN_BIN": shutil.which("true") or "/usr/bin/true",
             }
         )
         with mock.patch.dict(os.environ, env, clear=True):
@@ -132,7 +133,7 @@ class SettingsTests(unittest.TestCase):
         self.assertEqual(settings.inbox_dir, self.home / "inbox")
         self.assertEqual(settings.agent_tmp_dir, self.home / "tmp")
         self.assertEqual(settings.state_dir, self.home / "state")
-        self.assertEqual(settings.opener, "/bin/true")
+        self.assertEqual(settings.opener, shutil.which("true") or "/usr/bin/true")
 
     def test_environment_timeouts_are_used_without_cli_overrides(self) -> None:
         env = dict(self.env)

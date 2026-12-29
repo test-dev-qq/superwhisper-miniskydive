@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import plistlib
+import shutil
 import socket
 import time
 from pathlib import Path
@@ -35,7 +36,7 @@ def make_settings(
     task_timeout: float = 4.0,
     followup_timeout: float = 4.0,
     scheme: str = "superwhisper",
-    opener: str = "/bin/true",
+    opener: str = shutil.which("true") or "/usr/bin/true",
 ) -> Settings:
     base = Path(root)
     app_path = app if app is not None else base / "superwhisper.app"

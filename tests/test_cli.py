@@ -6,6 +6,7 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -43,7 +44,7 @@ class CLITests(unittest.TestCase):
             "SWMS_INBOX_DIR": str(self.root / "inbox"),
             "SWMS_TMP_DIR": str(self.root / "tmp"),
             "SWMS_STATE_DIR": str(self.root / "state"),
-            "SWMS_OPEN_BIN": "/bin/true",
+            "SWMS_OPEN_BIN": shutil.which("true") or "/usr/bin/true",
         }
 
     def env(self, **overrides) -> dict:
